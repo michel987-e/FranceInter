@@ -131,14 +131,10 @@ def process_image():
     if face_count <= max_people_int:
         return "Distanciation sociale respectée."
     else:
-        if platform.system() == "Windows":
+       
             import winsound
             winsound.PlaySound(f'{AUDIO_DIR}message_fr.wav', winsound.SND_FILENAME)
             winsound.PlaySound(f'{AUDIO_DIR}message_en.wav', winsound.SND_FILENAME)
-        else:
-            subprocess.call(['aplay', f'{AUDIO_DIR}message_fr.wav'])
-            subprocess.call(['aplay', f'{AUDIO_DIR}message_en.wav'])
-        return "Distanciation sociale non respectée. Messages audio diffusés."
-
+            return render_template('faux.html',face_count=face_count, max_people=max_people_int)
 if __name__ == '__main__':
     app.run(debug=True)
