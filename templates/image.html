@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+   
+    <style>
+        body {
+          background-color: linen;
+        }
+        
+        h1 {
+          color: maroon;
+          margin-left: 40px;
+        }
+        </style>
+</head>
+<body>
+    <h1>Détection de Visage</h1>
+    <form action="/process_image" method="post" enctype="multipart/form-data">
+        <label for="file">Téléchargez une image:</label>
+        <input type="file" id="file" name="image" required>
+        <button type="submit"></button>
+    </form>
+</body>
+</html>
